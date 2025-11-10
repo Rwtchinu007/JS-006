@@ -214,11 +214,15 @@ console.log(multiply1(2, 3)); // 6
 
 // Q.2 use rest parameter to create a function that takes any number of arguments and returns their sum.
 function score (...marks){
-  let total = 0;
-  marks.forEach(function(index){
-    total += index;
-  });
-  console.log(total);
+  // let total = 0;
+  // marks.forEach(function(index){
+  //   total += index;
+  // });
+  // console.log(total);
+  let ans = marks.reduce(function(acc, val){
+    return acc + val;
+  },0);
+  console.log(ans);
 }
 score(10, 20, 30, 40); // 100
 
@@ -231,3 +235,58 @@ function checkAge(age) {
 console.log(checkAge(16)); // Minor
 console.log(checkAge(20)); // Adult
 
+
+// function that return nothing is undefined
+
+
+// Q.4 write a function that returns another function and call it
+function defg (val){
+val();
+}
+defg (function(){
+  console.log("Returning another function");
+});
+
+
+// Q.5 Make a nested function where the inner one prints a variable from the outer one.
+
+function parent(){
+  let a = 12;
+  function child(){
+    console.log(a);
+  }
+  child();
+}
+parent(); // 12
+
+
+// Q.6. create an array of fruits and add a new fruit to the end of the array and to the beginning of the array.
+
+let arr10 = ["apple", "banana", "cherry", "date", "elderberry"];
+arr10.push("pear");
+arr10.unshift("kiwi"); 
+console.log(arr10);
+
+
+// Q 7. use  for loop to iterate over an array of numbers and print each number.
+arr11 = [10, 15, 20, 25, 30, 35, 40];
+for (let i=0 ; i<arr11.length ; i++){
+  console.log(arr11[i]);
+}
+
+
+// Q.8 use for...in loop to iterate over the properties of an object and print each key-value pair.
+let obj10 = {
+  name: "Alice",
+  age: 25,
+  city: "New York"
+};
+for (let key in obj10){
+  console.log(`${key}:${obj10[key]}`);
+}
+
+
+// Q.9 use setTimeout to print a message after a delay of 2 seconds.
+setTimeout(function(){
+  console.log("This message is printed after 2 seconds");
+}, 2000);
