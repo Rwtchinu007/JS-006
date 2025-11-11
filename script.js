@@ -290,3 +290,33 @@ for (let key in obj10){
 setTimeout(function(){
   console.log("This message is printed after 2 seconds");
 }, 2000);
+
+
+// Q. 10 BMI Calculator
+function bmi (weight,height){
+  return weight/(height*height);
+} 
+console.log(Math.round(bmi(70, 1.75))); // 23
+console.log(bmi(70, 1.75).toFixed(3)); // 22.857
+
+
+// Q. 11 Reusable Discount Calculator
+// tumne ek function bnai 
+function discountcalc(Discount){
+  return function(price){
+    return price - (price * Discount / 100);
+  }
+}
+let discounter = discountcalc(10); // 10% discount
+// discountcalc function ek function retrun krega jo discounter mein store ho jaega
+console.log(discounter(200));
+
+let twenty = discountcalc(20); // 20% discount
+console.log(twenty(200));
+
+
+// Q.12 create a pure function that takes a number as input and returns its double.
+function double(val){
+  return val * 2;
+}
+console.log(double(5)); // 10
