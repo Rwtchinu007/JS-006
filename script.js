@@ -320,3 +320,20 @@ function double(val){
   return val * 2;
 }
 console.log(double(5)); // 10
+
+
+// Q.13 write a function that uses destructuring inside the parameter to extract values from an object.
+function car({brand,model,year}){
+  console.log(brand,model,year);
+
+}
+car({
+  brand: "Toyota",
+  model: "Camry",
+  year: 2020
+});
+
+// difference between normal function and arrow function.
+let obj = {
+  name: "John",
+}
